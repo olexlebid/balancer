@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" data-font="mixed">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balancer — load balancing, security and connectivity on one API</title>
+  <meta name="description" content="For teams whose users are on more than one continent. Built and operated by NetActuate. Fewer hops for your users, one API for you and your agents." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0B0C0E" />
+  <link rel="preload" href="/balancer/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/balancer/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/balancer/brand/mark.svg" />
+  <script type="module" crossorigin src="/balancer/assets/styles-DEUDrOhv.js"></script>
+  <script type="module" crossorigin src="/balancer/assets/main-BiLV-8Pi.js"></script>
+  <link rel="stylesheet" crossorigin href="/balancer/assets/styles-BsRYvd2f.css">
+  <link rel="stylesheet" crossorigin href="/balancer/assets/main-BjwHYq6j.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__bar">
+      <a class="nav__logo" href="/" aria-label="Balancer home" data-logo></a>
+      <nav class="nav__links" aria-label="Main">
+        <a class="nav-link" href="/platform/" data-spy="platform">Platform</a>
+        <a class="nav-link" href="/connect/" data-spy="ways">Ways in</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+      <a class="btn btn--primary btn--s" href="/invitation/">Ask for a key</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet" data-menu-btn>
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden data-sheet>
+    <nav class="sheet__list" aria-label="Mobile">
+      <a href="/platform/"><span class="sheet__t">Platform</span><span class="sheet__s">Load balancing, firewall, cache, DNS</span></a>
+      <a href="/connect/"><span class="sheet__t">Ways in</span><span class="sheet__s">Agents, code, servers, network</span></a>
+      <a href="/about/"><span class="sheet__t">About</span><span class="sheet__s">NetActuate, twenty years at the edge</span></a>
+      <a href="/contact/"><span class="sheet__t">Contact</span><span class="sheet__s">A person answers</span></a>
+    </nav>
+    <div class="sheet__foot">
+      <a class="btn btn--primary btn--block" href="/invitation/">Ask for a key</a>
+      <p class="caption">We reply within 2 business days.</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <canvas class="hero__flow" aria-hidden="true" data-flow></canvas>
+      <div class="container hero__inner">
+        <p class="announce reveal">
+          <span class="chip chip--badge">Invite only</span>
+          <span class="announce__t">They built toll booths. We build junctions.</span>
+        </p>
+        <h1 id="hero-title" class="display reveal">Load balancing, security and connectivity on <em class="hl">one&nbsp;API.</em></h1>
+        <p class="lead hero__lead reveal">For teams whose users are on more than one continent. Built and operated by NetActuate, peered directly with <span data-stat="peers">3,000+</span> networks. Fewer hops for your users, one API for you and your agents.</p>
+        <div class="actions reveal">
+          <a class="btn btn--primary" href="/invitation/">Ask for a key</a>
+          <a class="btn btn--secondary" href="#how">See how it works</a>
+        </div>
+        <ul class="stats reveal" aria-label="Key numbers">
+          <li><b>3,000+</b> direct peers</li>
+          <li><b>50+</b> locations</li>
+          <li><b>20+</b> years running the edge</li>
+          <li><b>99.99%</b> uptime SLA</li>
+        </ul>
+      </div>
+
+      <!-- Product stage -->
+      <div class="stage reveal" data-stage>
+        <div class="stage__glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <canvas class="stage__stars" aria-hidden="true" data-stars></canvas>
+        <div class="seg seg--console" role="tablist" aria-label="Console views" data-tabs>
+          <span class="seg__pill" aria-hidden="true"></span>
+          <button role="tab" id="tab-traffic" aria-controls="view" aria-selected="true" data-view="traffic">Traffic</button>
+          <button role="tab" id="tab-firewall" aria-controls="view" aria-selected="false" tabindex="-1" data-view="firewall">Firewall</button>
+          <button role="tab" id="tab-routes" aria-controls="view" aria-selected="false" tabindex="-1" data-view="routes">Routes</button>
+          <button role="tab" id="tab-cache" class="hide-sm" aria-controls="view" aria-selected="false" tabindex="-1" data-view="cache">Cache</button>
+          <button role="tab" id="tab-api" aria-controls="view" aria-selected="false" tabindex="-1" data-view="api">API</button>
+        </div>
+        <div class="console" data-console>
+          <div class="console__top" aria-hidden="true">
+            <span class="console__brand"><i class="dia"></i>balancer</span>
+            <span class="console__select mono">acme-prod <small>▾</small></span>
+            <span class="console__range"><b><i class="dot dot--green"></i>Live</b><span>24h</span><span>7d</span><span>30d</span></span>
+            <span class="console__search">Search routes… <kbd>⌘K</kbd></span>
+            <span class="console__avatar"></span>
+          </div>
+          <div class="console__body" id="view" role="tabpanel" aria-labelledby="tab-traffic" aria-live="off" data-view-root></div>
+        </div>
+      </div>
+      <p class="caption stage__cap">Illustrative interface with demo data, not live measurements.</p>
+    </section>
+
+    <!-- ============ VALUE STRIP ============ -->
+    <section class="values container" aria-label="Why teams pick Balancer">
+      <div class="value reveal">
+        <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="M6.5 8.5l2 1.5-2 1.5M10.5 12h3"/></svg></span>
+        <p><b>One API.</b> Drive every part of the edge from code, or let an agent do it.</p>
+      </div>
+      <div class="value reveal">
+        <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="6" cy="7" r="2"/><circle cx="14" cy="13" r="2"/><path d="M8 7h2a2 2 0 012 2v2"/></svg></span>
+        <p><b>A person, not a queue.</b> We set up each customer ourselves and learn what you are building.</p>
+      </div>
+      <div class="value reveal">
+        <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3l6 2.5v4.5c0 3.5-2.6 6-6 7-3.4-1-6-3.5-6-7V5.5z"/><path d="M7.5 10l2 2 3-3.5"/></svg></span>
+        <p><b>Twenty years at the edge.</b> NetActuate has run routing, names and certificates for more than two decades.</p>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORM ============ -->
+    <section class="section container" id="platform" aria-labelledby="platform-title">
+      <header class="shead reveal">
+        <span class="chip">The platform</span>
+        <h2 id="platform-title" class="h2">One product.<br /><span class="h2__mute">Not five contracts.</span></h2>
+        <p class="lead">Load balancing, security, caching, DNS and connectivity. You describe what you want, and we apply it across every location your setup uses.</p>
+      </header>
+
+      <div class="bento">
+        <!-- Deliver -->
+        <article class="cap cap--amber reveal">
+          <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11M10 6l4 4-4 4M17 5v10"/></svg></span>
+          <h3 class="cap__h"><span class="cap__k">Deliver</span>Put your app behind us. It gets fast and safe.</h3>
+          <ul class="checks">
+            <li>Routing on rules you can actually read</li>
+            <li>Health checks and failover across providers</li>
+            <li>Caching and compression at the edge</li>
+          </ul>
+          <a class="pill-link" href="/about/">Learn more <span aria-hidden="true">›</span></a>
+          <div class="widget" aria-label="Example: traffic split for api.acme.com" role="img">
+            <div class="widget__head"><span>Traffic split · api.acme.com</span><span class="tchip tchip--green mono">health check · 10s</span></div>
+            <div class="split" data-split>
+              <div class="bar" style="--w:.46"><span class="tag mono">aws</span><span class="mono">eu-west-1</span><em class="mono">46%</em></div>
+              <div class="bar" style="--w:.31"><span class="tag mono">gcp</span><span class="mono">us-east4</span><em class="mono">31%</em></div>
+              <div class="bar" style="--w:.18"><span class="tag mono">colo</span><span class="mono">fra-2</span><em class="mono">18%</em></div>
+              <div class="bar" style="--w:.05"><span class="tag mono">metal</span><span class="mono">sin-1</span><em class="mono">5%</em></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Protect -->
+        <article class="cap cap--coral reveal">
+          <span class="itile itile--coral" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3l6 2.5v4.5c0 3.5-2.6 6-6 7-3.4-1-6-3.5-6-7V5.5z"/><circle cx="10" cy="10" r="2.2"/></svg></span>
+          <h3 class="cap__h"><span class="cap__k">Protect</span>Attacks stop before they reach you.</h3>
+          <ul class="checks">
+            <li>A managed firewall on every route</li>
+            <li>Rate limits you set per path</li>
+            <li>Country and network blocks</li>
+          </ul>
+          <a class="pill-link" href="/about/">Learn more <span aria-hidden="true">›</span></a>
+          <div class="widget" aria-label="Example: firewall blocked 1,204 requests today" role="img">
+            <div class="fw-top">
+              <div><span class="small muted">Blocked today</span><strong class="fw-num" data-count="1204">1,204</strong></div>
+              <div class="micro" data-micro aria-hidden="true"></div>
+            </div>
+            <ul class="feed" data-feed aria-hidden="true"></ul>
+          </div>
+        </article>
+
+        <!-- Connect -->
+        <article class="cap cap--teal reveal">
+          <span class="itile itile--teal" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="5" cy="6" r="2"/><circle cx="15" cy="14" r="2"/><path d="M7 6.5l6 6.5"/></svg></span>
+          <h3 class="cap__h"><span class="cap__k">Connect</span>Any network to any other network.</h3>
+          <ul class="checks">
+            <li>Your clouds, colo, metal and office</li>
+            <li>Overlay, tunnel or a physical cross connect</li>
+            <li>No requirement to move anything first</li>
+          </ul>
+          <a class="pill-link" href="/about/">Learn more <span aria-hidden="true">›</span></a>
+          <div class="widget widget--connect" aria-label="Example: AWS, GCP, colo, metal and office joined through one junction" role="img">
+            <div class="widget__head"><span>Private paths · one routing policy</span></div>
+            <svg class="junction" viewBox="0 0 456 240" aria-hidden="true" data-junction>
+              <g class="jl">
+                <path d="M68 28 L228 128"/><path d="M388 28 L228 128"/><path d="M60 208 L228 128"/><path d="M396 208 L228 128"/><path d="M228 226 L228 128"/>
+              </g>
+              <g class="jp"><circle r="3"/><circle r="3"/><circle r="3"/><circle r="3"/><circle r="3"/></g>
+              <circle class="jhalo" cx="228" cy="128" r="28"/>
+              <path class="jdia" transform="translate(228 128) scale(.42) translate(-154.8 -533.1)" d="M153,554.2l-4.23,5.06h-9.16l-21.79-26.06,21.79-26.06h9.16l3.47,4.14-4.52,5.36-3.530-4.22-17.37,20.78L144.24,554l3.48-4.16Zm16.88-47.29L191.72,533,169.93,559h-9.16l-4-4.78,5.3-4.42,3.28,3.93L182.72,533l-17.37-20.78L148,533l6.91,8.27,6.72-8-4.51-5.39,4.52-5.36,9,10.75-11.08,13.25h-9.27L139,533c7.18-8.72,14.53-17.38,21.790-26.06h9.16Z"/>
+              <text class="jlabel" x="228" y="88" text-anchor="middle">junction</text>
+            </svg>
+            <span class="node mono" style="left:9%;top:24%">AWS</span>
+            <span class="node mono" style="right:7%;top:24%">GCP</span>
+            <span class="node mono" style="left:4%;bottom:12%">Colo · FRA</span>
+            <span class="node mono" style="right:4%;bottom:12%">Office</span>
+            <span class="node mono" style="left:50%;bottom:2%;transform:translateX(-50%)">Metal · SIN</span>
+          </div>
+        </article>
+
+        <!-- Automate -->
+        <article class="cap cap--violet reveal">
+          <span class="itile itile--violet" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="M6.5 8.5l2 1.5-2 1.5M10.5 12h3"/></svg></span>
+          <h3 class="cap__h"><span class="cap__k">Automate</span>Agents can call it directly, from the first day.</h3>
+          <ul class="checks">
+            <li>REST API with an OpenAPI description</li>
+            <li>SDKs for TypeScript and Python</li>
+            <li>A tool interface your assistant can call</li>
+          </ul>
+          <a class="pill-link" href="/about/">Learn more <span aria-hidden="true">›</span></a>
+          <div class="widget widget--code" data-code>
+            <div class="code__tabs" role="tablist" aria-label="Code language">
+              <button role="tab" aria-selected="true" data-lang="curl">curl</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-lang="ts">TypeScript</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-lang="py">Python</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-lang="mcp">Agent (MCP)</button>
+              <span class="code__ul" aria-hidden="true"></span>
+              <span class="code__tag" aria-hidden="true">illustrative</span>
+              <button class="copy mono" type="button" data-copy>Copy</button>
+            </div>
+            <pre class="code__pre mono" role="tabpanel" tabindex="0"><code data-code-out></code></pre>
+            <span class="sr-only" aria-live="polite" data-copy-live></span>
+          </div>
+        </article>
+      </div>
+
+      <p class="platform__foot reveal">Names, certificates and per-request visibility come with it, and renew themselves. <a class="link" href="/platform/">See the platform <span aria-hidden="true">→</span></a></p>
+
+      <!-- Why fast -->
+      <div class="why reveal" id="why">
+        <div class="why__copy">
+          <span class="itile itile--amber" aria-hidden="true"><i class="dia dia--lg"></i></span>
+          <h3 class="cap__h"><span class="cap__k">Why it is fast</span>Every direct connection is a hop that does not happen.</h3>
+          <p class="muted">We peer directly with 3,000+ networks, so your traffic skips the transit chain between you and your users.</p>
+          <div class="seg seg--toggle" role="radiogroup" aria-label="Compare routes" data-hops-toggle>
+            <span class="seg__pill" aria-hidden="true"></span>
+            <button role="radio" aria-checked="false" tabindex="-1" data-hop="transit">Typical transit</button>
+            <button role="radio" aria-checked="true" data-hop="balancer">Balancer</button>
+          </div>
+        </div>
+        <div class="hops" data-hops>
+          <div class="hops__row hops__row--transit">
+            <div class="hops__meta mono"><span>TYPICAL TRANSIT · 6 HOPS</span><span class="tchip mono">84 ms</span></div>
+            <div class="hops__line"><span class="mono">YOU</span><div class="hops__track"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">USERS</span></div>
+          </div>
+          <div class="hops__row hops__row--bal">
+            <div class="hops__meta mono amber"><span>BALANCER · 2 HOPS</span><span class="tchip tchip--amber mono" data-hops-ms>31 ms</span></div>
+            <div class="hops__line"><span class="mono">YOU</span><div class="hops__track"><i></i><i></i></div><span class="mono">USERS</span></div>
+          </div>
+          <p class="mono faint hops__note">Median latency, Frankfurt → São Paulo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW ============ -->
+    <section class="section container" id="how" aria-labelledby="how-title">
+      <header class="shead reveal">
+        <span class="chip">How it works</span>
+        <h2 id="how-title" class="h2">From invitation to traffic,<br /><span class="h2__mute">with a person on the other end.</span></h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step__w" aria-hidden="true">
+            <div class="mini-form">
+              <span class="caption">What are you building?</span>
+              <span class="mini-form__in">Multi-region API for…<i class="caret"></i></span>
+              <span class="mini-form__row"><span class="btn btn--primary btn--xs">Ask for a key</span><span class="caption faint">reply in 2 days</span></span>
+            </div>
+          </div>
+          <span class="step__n mono">01</span>
+          <p><b>Ask for a key.</b> Tell us what you are building. We reply within 2 business days, whether or not it is a fit.</p>
+        </li>
+        <li class="step reveal">
+          <div class="step__w" aria-hidden="true">
+            <div class="chat">
+              <span class="chat__q">Which regions matter most?</span>
+              <span class="chat__line"><span class="av">You</span><i></i><span class="av av--ba">BA</span></span>
+              <span class="chat__a">EU and Southeast Asia</span>
+            </div>
+          </div>
+          <span class="step__n mono">02</span>
+          <p><b>A person sets you up.</b> We configure routes, names and certificates with you. You find out who we are.</p>
+        </li>
+        <li class="step reveal">
+          <div class="step__w" aria-hidden="true">
+            <div class="rollout" data-rollout>
+              <div><span class="mono">api.acme.com</span><em class="mono">100%</em><b style="--w:1"></b></div>
+              <div><span class="mono">acme.com</span><em class="mono">40%</em><b style="--w:.4"></b></div>
+              <div><span class="mono">cdn.acme.com</span><em class="mono faint">0%</em><b style="--w:0"></b></div>
+            </div>
+          </div>
+          <span class="step__n mono">03</span>
+          <p><b>Ship through one API.</b> Put us in front of what you already run, then shift traffic route by route.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ WAYS IN ============ -->
+    <section class="section container" id="ways" aria-labelledby="ways-title">
+      <header class="shead reveal">
+        <span class="chip">Ways in</span>
+        <h2 id="ways-title" class="h2">Four ways in.<br /><span class="h2__mute">Most people use more than one.</span></h2>
+      </header>
+      <div class="doors">
+        <a class="door door--violet reveal" href="/connect/#agents">
+          <span class="door__top"><span class="mono door__n">01</span><span class="door__arrow" aria-hidden="true">↗</span></span>
+          <h3 class="door__h">Agents</h3>
+          <p>Give an agent a private path to something, without putting that something on the internet.</p>
+          <p class="door__best">Best if you are building with models and they need to reach real systems.</p>
+        </a>
+        <a class="door door--amber reveal" href="/connect/#code">
+          <span class="door__top"><span class="mono door__n">02</span><span class="door__arrow" aria-hidden="true">↗</span></span>
+          <h3 class="door__h">Code</h3>
+          <p>Point an application at us and let the edge do the rest.</p>
+          <p class="door__best">Best if you ship software and want it fast and protected everywhere.</p>
+        </a>
+        <a class="door door--coral reveal" href="/connect/#servers">
+          <span class="door__top"><span class="mono door__n">03</span><span class="door__arrow" aria-hidden="true">↗</span></span>
+          <h3 class="door__h">Servers</h3>
+          <p>Put us in front of what you already run, wherever it runs.</p>
+          <p class="door__best">Best if you already have infrastructure and want it to behave as one thing.</p>
+        </a>
+        <a class="door door--teal reveal" href="/connect/#network">
+          <span class="door__top"><span class="mono door__n">04</span><span class="door__arrow" aria-hidden="true">↗</span></span>
+          <h3 class="door__h">Network</h3>
+          <p>Join at the network layer: overlay, tunnel, or a physical cross connect.</p>
+          <p class="door__best">Best if you run a network of your own and want to sit closer to everyone else's.</p>
+        </a>
+      </div>
+      <p class="center reveal"><a class="link" href="/connect/">All four ways in <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- ============ WHY BALANCER ============ -->
+    <section class="section container" id="why-balancer" aria-labelledby="then-title">
+      <header class="shead reveal">
+        <span class="chip">Why Balancer</span>
+        <h2 id="then-title" class="h2">They built walls on open ground.<br /><span class="h2__mute">We build junctions.</span></h2>
+        <p class="lead">Most edge products are sold as separate contracts, through sales, with support behind a queue.</p>
+      </header>
+      <div class="compare reveal" role="table" aria-label="The usual way compared with Balancer">
+        <div class="compare__hl" aria-hidden="true"></div>
+        <div class="compare__row compare__head" role="row">
+          <span role="columnheader"><span class="sr-only">Topic</span></span>
+          <span role="columnheader" class="muted">The usual way</span>
+          <span role="columnheader" class="compare__bal"><span class="compare__logo" data-logo aria-hidden="true"></span><span class="sr-only">Balancer</span></span>
+        </div>
+        <div class="compare__row" role="row">
+          <span role="rowheader">Reach</span>
+          <span role="cell" class="x">One company's network, one company's rules</span>
+          <span role="cell" class="v">Connected directly to 3,000+ networks</span>
+        </div>
+        <div class="compare__row" role="row">
+          <span role="rowheader">Starting</span>
+          <span role="cell" class="x">A form, a queue, and nobody who knows your name</span>
+          <span role="cell" class="v">We find out what you are building. You find out who we are.</span>
+        </div>
+        <div class="compare__row" role="row">
+          <span role="rowheader">Using it</span>
+          <span role="cell" class="x">Five products, five consoles, one job</span>
+          <span role="cell" class="v">One surface, and an API that drives all of it</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NETACTUATE ============ -->
+    <section class="section container" id="about" aria-labelledby="na-title">
+      <div class="na reveal">
+        <div class="na__copy">
+          <span class="chip">Who stands behind it</span>
+          <h2 id="na-title" class="h2 h2--card">A small team<br /><span class="h2__mute">on a very large network.</span></h2>
+          <p class="muted">Balancer is built and operated by NetActuate, which has run routing, names, certificates and the edge for more than two decades. About thirty of us set up each customer personally.</p>
+        </div>
+        <ul class="facts">
+          <li><b class="fact__v">20+</b><span>years running the edge</span></li>
+          <li><b class="fact__v">50+</b><span>locations</span></li>
+          <li><b class="fact__v fact__v--s">SOC 2 · PCI</b><span>Type II · DSS Level 1</span></li>
+          <li><b class="fact__v">24/7</b><span>NOC, human support</span></li>
+        </ul>
+        <div class="logos">
+          <p class="caption faint">Teams on NetActuate's network</p>
+          <ul>
+            <li><img src="/balancer/logos/ibm.svg" alt="IBM" width="61" height="41" loading="lazy" /></li>
+            <li><img src="/balancer/logos/akamai.svg" alt="Akamai" width="91" height="41" loading="lazy" /></li>
+            <li><img src="/balancer/logos/tailscale.svg" alt="Tailscale" width="143" height="41" loading="lazy" /></li>
+            <li><img src="/balancer/logos/fly.io.svg" alt="Fly.io" width="94" height="41" loading="lazy" /></li>
+            <li><img src="/balancer/logos/digicert.svg" alt="DigiCert" width="100" height="41" loading="lazy" /></li>
+            <li><img src="/balancer/logos/proofpoint.svg" alt="Proofpoint" width="138" height="41" loading="lazy" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section container" id="faq" aria-labelledby="faq-title">
+      <header class="shead reveal">
+        <span class="chip">FAQ</span>
+        <h2 id="faq-title" class="h2">Questions people ask first.</h2>
+      </header>
+      <div class="faq reveal" data-faq></div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="container cta-wrap" aria-labelledby="cta-title">
+      <div class="cta reveal">
+        <div class="cta__horizon" aria-hidden="true" data-horizon></div>
+        <h2 id="cta-title" class="cta__h">We are taking a <span class="amber">small number</span><br /> of people first.</h2>
+        <p class="lead">If your users are on more than one continent, you are who this is for.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/invitation/">Ask for a key</a>
+          <a class="btn btn--secondary" href="#how">See how it works</a>
+        </div>
+        <p class="caption">We reply within 2 business days, whether or not it is a fit.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer container">
+    <div class="footer__top">
+      <a href="/" aria-label="Balancer home" class="footer__logo" data-logo></a>
+      <nav aria-label="Footer">
+        <a href="/">Home</a><a href="/platform/">Platform</a><a href="/connect/">Ways in</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/invitation/">Ask for a key</a>
+      </nav>
+    </div>
+    <div class="footer__bot">
+      <span>© 2026 NetActuate</span>
+      <a href="/policies/">Privacy and policies</a>
+    </div>
+  </footer>
+
+</body>
+</html>
