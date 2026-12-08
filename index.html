@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Balancer — load balancing, security and connectivity on one API</title>
-  <meta name="description" content="For teams whose users are on more than one continent. Built and operated by NetActuate. Fewer hops for your users, one API for you and your agents." />
+  <meta name="description" content="Balancer sits in front of your app, wherever it is hosted, and handles routing, failover, HTTPS, caching and firewall rules. Built and operated by NetActuate. Try it with full access during the beta." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0B0C0E" />
   <link rel="preload" href="/balancer/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/balancer/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/balancer/brand/mark.svg" />
-  <script type="module" crossorigin src="/balancer/assets/styles-DEUDrOhv.js"></script>
-  <script type="module" crossorigin src="/balancer/assets/main-BiLV-8Pi.js"></script>
-  <link rel="stylesheet" crossorigin href="/balancer/assets/styles-BsRYvd2f.css">
+  <script type="module" crossorigin src="/balancer/assets/styles-SFt6loX2.js"></script>
+  <script type="module" crossorigin src="/balancer/assets/main-CRhcH3VS.js"></script>
+  <link rel="stylesheet" crossorigin href="/balancer/assets/styles-CmNVqZ9B.css">
   <link rel="stylesheet" crossorigin href="/balancer/assets/main-BjwHYq6j.css">
 </head>
 <body>
@@ -25,10 +25,11 @@
       <nav class="nav__links" aria-label="Main">
         <a class="nav-link" href="/platform/" data-spy="platform">Platform</a>
         <a class="nav-link" href="/connect/" data-spy="ways">Ways in</a>
+        <a class="nav-link" href="#pricing" data-spy="pricing">Pricing</a>
         <a class="nav-link" href="/about/">About</a>
         <a class="nav-link" href="/contact/">Contact</a>
       </nav>
-      <a class="btn btn--primary btn--s" href="/invitation/">Ask for a key</a>
+      <a class="btn btn--primary btn--s" href="/trial/">Start a trial</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet" data-menu-btn>
         <span></span><span></span>
       </button>
@@ -39,12 +40,13 @@
     <nav class="sheet__list" aria-label="Mobile">
       <a href="/platform/"><span class="sheet__t">Platform</span><span class="sheet__s">Load balancing, firewall, cache, DNS</span></a>
       <a href="/connect/"><span class="sheet__t">Ways in</span><span class="sheet__s">Agents, code, servers, network</span></a>
+      <a href="#pricing"><span class="sheet__t">Pricing</span><span class="sheet__s">Trial, Intro, Pro, Enterprise</span></a>
       <a href="/about/"><span class="sheet__t">About</span><span class="sheet__s">NetActuate, twenty years at the edge</span></a>
-      <a href="/contact/"><span class="sheet__t">Contact</span><span class="sheet__s">A person answers</span></a>
+      <a href="/contact/"><span class="sheet__t">Contact</span><span class="sheet__s">Talk to the team</span></a>
     </nav>
     <div class="sheet__foot">
-      <a class="btn btn--primary btn--block" href="/invitation/">Ask for a key</a>
-      <p class="caption">We reply within 2 business days.</p>
+      <a class="btn btn--primary btn--block" href="/trial/">Start a trial</a>
+      <p class="caption">Full access during the trial, capped by traffic or time.</p>
     </div>
   </div>
 
@@ -54,14 +56,14 @@
       <canvas class="hero__flow" aria-hidden="true" data-flow></canvas>
       <div class="container hero__inner">
         <p class="announce reveal">
-          <span class="chip chip--badge">Invite only</span>
+          <span class="chip chip--badge">Beta</span>
           <span class="announce__t">They built toll booths. We build junctions.</span>
         </p>
         <h1 id="hero-title" class="display reveal">Load balancing, security and connectivity on <em class="hl">one&nbsp;API.</em></h1>
-        <p class="lead hero__lead reveal">For teams whose users are on more than one continent. Built and operated by NetActuate, peered directly with <span data-stat="peers">3,000+</span> networks.<br class="hide-sm"> Fewer hops for your users, one API for you and your agents.</p>
+        <p class="lead hero__lead reveal">Balancer sits in front of your app and connects your users to it more directly, on AWS or anywhere else. Your app stays where it is hosted.<br class="hide-sm"> Built and operated by NetActuate.</p>
         <div class="actions reveal">
-          <a class="btn btn--primary" href="/invitation/">Ask for a key</a>
-          <a class="btn btn--secondary" href="#how">See how it works</a>
+          <a class="btn btn--primary" href="/trial/">Start a trial</a>
+          <a class="btn btn--secondary" href="#replace">See what it replaces</a>
         </div>
         <ul class="stats reveal" aria-label="Key numbers">
           <li><b>3,000+</b> direct peers</li>
@@ -105,12 +107,44 @@
       </div>
       <div class="value reveal">
         <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="6" cy="7" r="2"/><circle cx="14" cy="13" r="2"/><path d="M8 7h2a2 2 0 012 2v2"/></svg></span>
-        <p><b>A person, not a queue.</b> We set up each customer ourselves and learn what you are building.</p>
+        <p><b>Keep your hosting.</b> Point your domain at Balancer. Your servers and cloud account stay as they are.</p>
       </div>
       <div class="value reveal">
         <span class="itile itile--amber" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3l6 2.5v4.5c0 3.5-2.6 6-6 7-3.4-1-6-3.5-6-7V5.5z"/><path d="M7.5 10l2 2 3-3.5"/></svg></span>
         <p><b>Twenty years at the edge.</b> NetActuate has run routing, names and certificates for more than two decades.</p>
       </div>
+    </section>
+
+    <!-- ============ WHAT YOU REPLACE ============ -->
+    <section class="section container" id="replace" aria-labelledby="replace-title">
+      <header class="shead reveal">
+        <span class="chip">What changes</span>
+        <h2 id="replace-title" class="h2">Same app.<br /><span class="h2__mute">A better path to it.</span></h2>
+        <p class="lead">The same traffic, side by side. AWS goes down in both every few seconds.</p>
+      </header>
+
+      <div class="sim reveal" data-sim>
+        <article class="simp">
+          <header class="simp__head"><span class="simp__tag mono">Without Balancer</span></header>
+          <canvas class="sim__canvas" role="img" aria-label="Without Balancer: requests queue at a paid middle layer, attacks reach the app on AWS, and an AWS outage drops traffic." data-sim-canvas="off"></canvas>
+          <ul class="sim__list sim__list--off">
+            <li>A toll on every request</li>
+            <li>Attacks reach your app</li>
+            <li>AWS down means you are down</li>
+          </ul>
+        </article>
+        <article class="simp simp--on">
+          <header class="simp__head"><span class="simp__tag simp__tag--on mono">With Balancer</span></header>
+          <canvas class="sim__canvas" role="img" aria-label="With Balancer: requests pass straight through, attacks are blocked, and an AWS outage fails over to a backup." data-sim-canvas="on"></canvas>
+          <ul class="sim__list sim__list--on">
+            <li>No middle-layer toll</li>
+            <li>Attacks stopped before your app</li>
+            <li>Fails over to a backup, same URL</li>
+          </ul>
+        </article>
+        <button class="btn btn--secondary btn--s sim__outage" type="button" data-sim-outage>Take AWS down</button>
+      </div>
+      <p class="caption center sim__note">Illustration, not measurements. A cost example with real AWS numbers is coming from NetActuate engineering.</p>
     </section>
 
     <!-- ============ PLATFORM ============ -->
@@ -249,30 +283,30 @@
     <section class="section container" id="how" aria-labelledby="how-title">
       <header class="shead reveal">
         <span class="chip">How it works</span>
-        <h2 id="how-title" class="h2">From invitation to traffic,<br /><span class="h2__mute">with a person on the other end.</span></h2>
+        <h2 id="how-title" class="h2">From sign-up to traffic,<br /><span class="h2__mute">without moving your app.</span></h2>
       </header>
       <ol class="steps">
         <li class="step reveal">
           <div class="step__w" aria-hidden="true">
             <div class="mini-form">
-              <span class="caption">What are you building?</span>
-              <span class="mini-form__in">Multi-region API for…<i class="caret"></i></span>
-              <span class="mini-form__row"><span class="btn btn--primary btn--xs">Ask for a key</span><span class="caption faint">reply in 2 days</span></span>
+              <span class="caption">Work email</span>
+              <span class="mini-form__in">you@company.com<i class="caret"></i></span>
+              <span class="mini-form__row"><span class="btn btn--primary btn--xs">Start a trial</span><span class="caption faint">full access</span></span>
             </div>
           </div>
           <span class="step__n mono">01</span>
-          <p><b>Ask for a key.</b> Tell us what you are building. We reply within 2 business days, whether or not it is a fit.</p>
+          <p><b>Start a trial.</b> Every feature is open. The trial is capped by traffic or time, not by what you can use.</p>
         </li>
         <li class="step reveal">
           <div class="step__w" aria-hidden="true">
-            <div class="chat">
-              <span class="chat__q">Which regions matter most?</span>
-              <span class="chat__line"><span class="av">You</span><i></i><span class="av av--ba">BA</span></span>
-              <span class="chat__a">EU and Southeast Asia</span>
+            <div class="mini-form">
+              <span class="caption">Origin · public IP or hostname</span>
+              <span class="mini-form__in">app.acme.com → aws · eu-west-1</span>
+              <span class="mini-form__row"><span class="tchip tchip--green mono">health check · ok</span><span class="caption faint">same URL</span></span>
             </div>
           </div>
           <span class="step__n mono">02</span>
-          <p><b>A person sets you up.</b> We configure routes, names and certificates with you. You find out who we are.</p>
+          <p><b>Point your domain at Balancer.</b> Add your app by public IP or hostname. It stays where it is hosted.</p>
         </li>
         <li class="step reveal">
           <div class="step__w" aria-hidden="true">
@@ -283,7 +317,7 @@
             </div>
           </div>
           <span class="step__n mono">03</span>
-          <p><b>Ship through one API.</b> Put us in front of what you already run, then shift traffic route by route.</p>
+          <p><b>Shift traffic, then pick a plan.</b> Move routes over one by one. When the trial ends, choose Intro, Pro or Enterprise.</p>
         </li>
       </ol>
     </section>
@@ -328,7 +362,7 @@
       <header class="shead reveal">
         <span class="chip">Why Balancer</span>
         <h2 id="then-title" class="h2">They built walls on open ground.<br /><span class="h2__mute">We build junctions.</span></h2>
-        <p class="lead">Most edge products are sold as separate contracts, through sales, with support behind a queue.</p>
+        <p class="lead">Most edge products are sold as separate contracts, and you talk to sales before you can try them.</p>
       </header>
       <div class="compare reveal" role="table" aria-label="The usual way compared with Balancer">
         <div class="compare__hl" aria-hidden="true"></div>
@@ -344,14 +378,54 @@
         </div>
         <div class="compare__row" role="row">
           <span role="rowheader">Starting</span>
-          <span role="cell" class="x">A form, a queue, and nobody who knows your name</span>
-          <span role="cell" class="v">We find out what you are building. You find out who we are.</span>
+          <span role="cell" class="x">A sales call before you can try anything</span>
+          <span role="cell" class="v">A trial with full access, capped by traffic or time</span>
         </div>
         <div class="compare__row" role="row">
           <span role="rowheader">Using it</span>
           <span role="cell" class="x">Five products, five consoles, one job</span>
           <span role="cell" class="v">One surface, and an API that drives all of it</span>
         </div>
+        <div class="compare__row" role="row">
+          <span role="rowheader">Growing</span>
+          <span role="cell" class="x">Traffic layer and hosting from unrelated vendors</span>
+          <span role="cell" class="v">Start with Balancer, add NetActuate compute when you need it</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section container" id="pricing" aria-labelledby="pricing-title">
+      <header class="shead reveal">
+        <span class="chip">Pricing</span>
+        <h2 id="pricing-title" class="h2">Start with a trial.<br /><span class="h2__mute">Pick a plan when it works.</span></h2>
+        <p class="lead">Every plan includes load balancing, health checks and failover, HTTPS, caching and firewall rules. Prices are published when the beta opens.</p>
+      </header>
+      <div class="plans">
+        <article class="plan plan--trial reveal">
+          <h3 class="plan__name">Trial</h3>
+          <p class="plan__price">Free</p>
+          <p class="plan__desc">Full access to every feature, capped by traffic, time or both.</p>
+          <a class="btn btn--primary" href="/trial/">Start a trial</a>
+        </article>
+        <article class="plan reveal">
+          <h3 class="plan__name">Intro</h3>
+          <p class="plan__price plan__price--tbd">At beta launch</p>
+          <p class="plan__desc">For a first app or API behind Balancer.</p>
+          <a class="btn btn--secondary" href="/trial/">Start a trial</a>
+        </article>
+        <article class="plan reveal">
+          <h3 class="plan__name">Pro</h3>
+          <p class="plan__price plan__price--tbd">At beta launch</p>
+          <p class="plan__desc">For production traffic across regions and providers.</p>
+          <a class="btn btn--secondary" href="/trial/">Start a trial</a>
+        </article>
+        <article class="plan reveal">
+          <h3 class="plan__name">Enterprise</h3>
+          <p class="plan__price plan__price--tbd">Custom</p>
+          <p class="plan__desc">For large setups and custom terms, with NetActuate compute alongside if you want it.</p>
+          <a class="btn btn--secondary" href="/contact/">Talk to us</a>
+        </article>
       </div>
     </section>
 
@@ -360,13 +434,13 @@
       <div class="na reveal">
         <div class="na__copy">
           <span class="chip">Who stands behind it</span>
-          <h2 id="na-title" class="h2 h2--card">A small team<br /><span class="h2__mute">on a very large network.</span></h2>
-          <p class="muted">Balancer is built and operated by NetActuate, which has run routing, names, certificates and the edge for more than two decades. About thirty of us set up each customer personally.</p>
+          <h2 id="na-title" class="h2 h2--card">Backed by NetActuate.<br /><span class="h2__mute">Ready for what comes next.</span></h2>
+          <p class="muted">Balancer is built and operated by NetActuate, which has run routing, names, certificates and the edge for more than two decades. Start with Balancer, and add NetActuate compute later if you want your servers on the same network.</p>
         </div>
         <ul class="facts">
           <li><b class="fact__v">20+</b><span>years running the edge</span></li>
           <li><b class="fact__v">50+</b><span>locations</span></li>
-          <li><b class="fact__v fact__v--s">SOC 2 · PCI</b><span>Type II · DSS Level 1</span></li>
+          <li><b class="fact__v fact__v--s">SOC 2 Type II</b><span>PCI DSS Level 1</span></li>
           <li><b class="fact__v">24/7</b><span>NOC, human support</span></li>
         </ul>
         <div class="logos">
@@ -396,13 +470,13 @@
     <section class="container cta-wrap" aria-labelledby="cta-title">
       <div class="cta reveal">
         <div class="cta__horizon" aria-hidden="true" data-horizon></div>
-        <h2 id="cta-title" class="cta__h">We are taking a <span class="amber">small number</span><br /> of people first.</h2>
-        <p class="lead">If your users are on more than one continent, you are who this is for.</p>
+        <h2 id="cta-title" class="cta__h">Try all of it<br /> <span class="amber">before you pay.</span></h2>
+        <p class="lead">Full access during the trial, capped by traffic or time. Your app stays where it is.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/invitation/">Ask for a key</a>
-          <a class="btn btn--secondary" href="#how">See how it works</a>
+          <a class="btn btn--primary" href="/trial/">Start a trial</a>
+          <a class="btn btn--secondary" href="#pricing">See pricing</a>
         </div>
-        <p class="caption">We reply within 2 business days, whether or not it is a fit.</p>
+        <p class="caption">Balancer is in beta. Trials open as the beta does.</p>
       </div>
     </section>
   </main>
@@ -412,7 +486,7 @@
     <div class="footer__top">
       <a href="/" aria-label="Balancer home" class="footer__logo" data-logo></a>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/platform/">Platform</a><a href="/connect/">Ways in</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/invitation/">Ask for a key</a>
+        <a href="/">Home</a><a href="/platform/">Platform</a><a href="/connect/">Ways in</a><a href="#pricing">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/trial/">Start a trial</a>
       </nav>
     </div>
     <div class="footer__bot">
